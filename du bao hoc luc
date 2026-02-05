@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Dự đoán học lực học sinh</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: #fff;
+      width: 380px;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 10px;
+      display: block;
+      color: #555;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #f5f6fa;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .gioi { color: #27ae60; }
+    .kha { color: #2980b9; }
+    .tb { color: #f39c12; }
+    .yeu { color: #c0392b; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>📊 Dự đoán học lực</h2>
+
+  <label>Điểm Toán</label>
+  <input type="number" id="toan" placeholder="0 – 10">
+
+  <label>Điểm Văn</label>
+  <input type="number" id="van" placeholder="0 – 10">
+
+  <label>Điểm Anh</label>
+  <input type="number" id="anh" placeholder="0 – 10">
+
+  <label>Học lực mục tiêu</label>
+  <select id="muctieu">
+    <option value="8">Giỏi</option>
+    <option value="6.5">Khá</option>
+    <option value="5">Trung bình</option>
+  </select>
+
+  <button onclick="phanTich()">Phân tích kết quả</button>
+
+  <div class="result" id="ketqua"></div>
+</div>
+
+<script>
+function phanTich() {
+  let toan = parseFloat(toanInput.value);
+  let van = parseFloat(vanInput.value);
+  let anh = parseFloat(anhInput.value);
+  let mucTieu = parseFloat(muctieu.value);
+
+  if (isNaN(toan) || isNaN(van) || isNaN(anh)) {
+    ketqua.innerHTML = "❗ Vui lòng nhập đầy đủ điểm.";
+    return;
+  }
+
+  let dtb = (toan + van + anh) / 3;
+  let hocLuc = "";
+  let classHL = "";
+
+  if (dtb >= 8) {
+    hocLuc = "Giỏi";
+    classHL = "gioi";
+  } else if (dtb >= 6.5) {
+    hocLuc = "Khá";
+    classHL = "kha";
+  } else if (dtb >= 5) {
+    hocLuc = "Trung bình";
+    classHL = "tb";
+  } else {
+    hocLuc = "Yếu";
+    classHL = "yeu";
+  }
+
+  let html = `
+    📌 Điểm trung bình: <b>${dtb.toFixed(2)}</b><br>
+    📘 Học lực hiện tại: <b class="${classHL}">${hocLuc}</b><br><br>
+  `;
+
+  if (dtb >= mucTieu) {
+    html += "🎉 Bạn đã đạt được học lực mục tiêu!";
+  } else {
+    let canThem = mucTieu - dtb;
+    html += `
+      🎯 Chưa đạt mục tiêu<br>
+      ➕ Cần tăng thêm: <b>${canThem.toFixed(2)}</b> điểm TB<br>
+      📚 ≈ Mỗi môn cần tăng: <b>${(canThem/3).toFixed(2)}</b> điểm
+    `;
+  }
+
+  ketqua.innerHTML = html;
+}
+
+const toanInput = document.getElementById("toan");
+const vanInput = document.getElementById("van");
+const anhInput = document.getElementById("anh");
+const muctieu = document.getElementById("muctieu");
+const ketqua = document.getElementById("ketqua");
+</script>
+
+</body>
+</html>
